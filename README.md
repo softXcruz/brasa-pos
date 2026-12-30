@@ -1,75 +1,63 @@
-# React + TypeScript + Vite
+<h1 align="center">Brasa POS</h1>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<p align="center">
+  A point of sale interface for restaurants, with menu search, category filters and live order totals.
+</p>
 
-Currently, two official plugins are available:
+<p align="center">
+  <a href="https://brasa-pos-sxc.vercel.app"><strong>Live demo</strong></a> ·
+  <a href="https://github.com/softXcruz/brasa-pos/issues">Report a bug</a>
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white" alt="shadcn/ui">
+</p>
 
-## React Compiler
+![Brasa POS main view](./public/main.webp)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Dark theme | Mobile | Order created |
+| --- | --- | --- |
+| ![Dark theme](./public/dark.webp) | ![Mobile view](./public/mobile.webp) | ![Order created notification](./public/order.webp) |
 
-## Expanding the ESLint configuration
+## About
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+I built this to practice state management and responsive layouts in React with TypeScript: an order that changes as products are added, a menu that can be searched and filtered, and one screen that works on desktop and mobile.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This is a front-end demo. The menu is local data, orders are not saved, and the "Add product" and "Add table" forms are interface only for now.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## What it does
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Shows 32 products in 7 categories, with a count for each one.
+- Searches the menu by name, combined with the category filter.
+- Builds an order where you can change quantities or remove products.
+- Calculates the subtotal, a 5% tax and the total.
+- Creates the order, clears the panel and shows a confirmation.
+- Shows the order as a side panel on desktop and a drawer on smaller screens.
+- Remembers the light or dark theme, and follows the system preference on the first visit.
 
-```
+## Stack
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS v4, shadcn/ui and Base UI
+- Lucide for icons
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Technical decisions and what I learned
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**A custom hook for the order.** `useOrder` holds the order and the actions that change it, so the components only receive data and functions.
 
-```
+**Derived data instead of extra state.** Filtered products, subtotal, tax and total are calculated from the current state, so they cannot get out of sync.
+
+**Types built from other types.** `OrderProduct` extends `Product` with a quantity, and a product's category is every `CategoryId` except `"all"`, which only exists as a filter.
+
+**One order panel, two layouts.** The same `OrderPanel` component is used in the desktop sidebar and in the mobile drawer.
+
+**Motion that respects preferences.** Adding a product animates it with the Web Animations API, and the animation is skipped when the user prefers reduced motion.
+
+## Credits
+
+Built by [softXcruz](https://github.com/softXcruz). Products and prices are fictional.
