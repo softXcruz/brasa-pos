@@ -51,10 +51,14 @@ function App() {
             <h1 className="shrink-0 text-xl font-bold sm:text-3xl">Brasa POS</h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
-            <ThemeToggle />
-            <AddProductModal />
-            <AddTableModal />
+          <div className="flex flex-col sm:flex-row flex-wrap sm:items-center gap-2 max-sm:w-full">
+            <div className="flex flex-row items-center justify-between gap-2">
+              <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <AddProductModal />
+                <AddTableModal />
+              </div>
+            </div>
             <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
               <SearchIcon className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
